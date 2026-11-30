@@ -16,6 +16,38 @@
     "BucketName": "d2creator-templates",
     "ApiEndpoint": "http://localhost:4443"
   },
+  "Auth": {
+    "DevBypass": false
+  },
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "TenantId": "<TENANT_ID>",
+    "ClientId": "<CLIENT_ID>",
+    "Scopes": [],
+    "Proxy": {
+      "Url": "",
+      "Username": "",
+      "Password": ""
+    }
+  },
+  "Roles": {
+    "GroupPrefix": "",
+    "Roles": [
+      {
+        "RoleName": "Operator",
+        "GroupNames": [ "<GROUP_ID>" ]
+      },
+      {
+        "RoleName": "Administrator",
+        "GroupNames": [ "<GROUP_ID>" ]
+      }
+    ]
+  },
+  "GCPSecretManager": {
+    "Enabled": false,
+    "ProjectId": "",
+    "EntraSecretName": ""
+  },
   "Logging": {
     "LogLevel": {
       "Default": "Debug",

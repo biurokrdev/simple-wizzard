@@ -1,6 +1,8 @@
 using D2ApiCreator.Application.DTOs.Approvals;
 using D2ApiCreator.Application.DTOs.Projects;
 using D2ApiCreator.Application.Features.Approvals;
+using D2ApiCreator.Api.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace D2ApiCreator.Api.Controllers;
@@ -13,6 +15,7 @@ public class ApprovalsController : BaseApiController
 {
     /// <summary>Wersje czekające na decyzję (panel administracyjny).</summary>
     [HttpGet("pending")]
+    [Authorize(Policy = AuthorizationPolicies.RequireAppAdmin)]
     [ProducesResponseType(typeof(List<PendingVersionDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetPending(CancellationToken cancellationToken)
     {
@@ -22,6 +25,7 @@ public class ApprovalsController : BaseApiController
 
     /// <summary>Zgłoszenie wersji do publikacji (Draft | RequiresChanges → PendingApproval).</summary>
     [HttpPost("{versionId}/submit")]
+    [Authorize(Policy = AuthorizationPolicies.RequireAppOperator)]
     [ProducesResponseType(typeof(ProjectVersionDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -30,6 +34,7 @@ public class ApprovalsController : BaseApiController
 
     /// <summary>Akceptacja (PendingApproval → Approved).</summary>
     [HttpPost("{versionId}/approve")]
+    [Authorize(Policy = AuthorizationPolicies.RequireAppAdmin)]
     [ProducesResponseType(typeof(ProjectVersionDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -38,6 +43,7 @@ public class ApprovalsController : BaseApiController
 
     /// <summary>Odrzucenie z komentarzem (PendingApproval → RequiresChanges, „Wymaga poprawy”).</summary>
     [HttpPost("{versionId}/reject")]
+    [Authorize(Policy = AuthorizationPolicies.RequireAppAdmin)]
     [ProducesResponseType(typeof(ProjectVersionDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -46,6 +52,7 @@ public class ApprovalsController : BaseApiController
 
     /// <summary>Uwagi recenzenta do kroków kreatora (zapis w trakcie przeglądu; tylko dla wersji PendingApproval).</summary>
     [HttpPut("{versionId}/notes")]
+    [Authorize(Policy = AuthorizationPolicies.RequireAppAdmin)]
     [ProducesResponseType(typeof(ProjectVersionDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

@@ -1,4 +1,6 @@
 using D2ApiCreator.Infrastructure.Services;
+using D2ApiCreator.Api.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace D2ApiCreator.Api.Controllers.Dictionaries;
@@ -32,6 +34,7 @@ public class DictionariesController : BaseDictionaryController
     /// <response code="200">Cache wszystkich słowników został pomyślnie odświeżony</response>
     /// <response code="500">Wystąpił błąd podczas odświeżania cache</response>
     [HttpPut("cache")]
+    [Authorize(Policy = AuthorizationPolicies.RequireAppAdmin)]
     [ProducesResponseType(typeof(RefreshAllResult), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult<RefreshAllResult>> UpdateAllCaches(

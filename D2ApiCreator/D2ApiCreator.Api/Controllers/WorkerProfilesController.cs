@@ -1,6 +1,8 @@
 using D2ApiCreator.Application.DTOs.WorkerProfiles;
 using D2ApiCreator.Application.Features.WorkerProfiles.Commands;
 using D2ApiCreator.Application.Features.WorkerProfiles.Queries;
+using D2ApiCreator.Api.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace D2ApiCreator.Api.Controllers;
@@ -20,6 +22,7 @@ public class WorkerProfilesController : BaseApiController
 
     /// <summary>Wszystkie profile (panel administracyjny).</summary>
     [HttpGet]
+    [Authorize(Policy = AuthorizationPolicies.RequireAppAdmin)]
     [ProducesResponseType(typeof(List<WorkerProfileDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
     {
@@ -29,6 +32,7 @@ public class WorkerProfilesController : BaseApiController
 
     /// <summary>Profile widoczne dla użytkowników kreatora (dialog mapowania).</summary>
     [HttpGet("visible")]
+    [Authorize(Policy = AuthorizationPolicies.RequireAppOperator)]
     [ProducesResponseType(typeof(List<WorkerProfileDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetVisible(CancellationToken cancellationToken)
     {
@@ -38,6 +42,7 @@ public class WorkerProfilesController : BaseApiController
 
     /// <summary>Ręczne dodanie profilu.</summary>
     [HttpPost]
+    [Authorize(Policy = AuthorizationPolicies.RequireAppAdmin)]
     [ProducesResponseType(typeof(WorkerProfileDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
@@ -55,6 +60,7 @@ public class WorkerProfilesController : BaseApiController
 
     /// <summary>Edycja profilu: nazwa, opis, domyślna konfiguracja, widoczność, kolejność.</summary>
     [HttpPut("{id}")]
+    [Authorize(Policy = AuthorizationPolicies.RequireAppAdmin)]
     [ProducesResponseType(typeof(WorkerProfileDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -72,6 +78,7 @@ public class WorkerProfilesController : BaseApiController
 
     /// <summary>Usunięcie profilu dodanego ręcznie (zsynchronizowane można tylko ukryć).</summary>
     [HttpDelete("{id}")]
+    [Authorize(Policy = AuthorizationPolicies.RequireAppAdmin)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -89,6 +96,7 @@ public class WorkerProfilesController : BaseApiController
 
     /// <summary>Synchronizacja z katalogiem typów aplikacji docelowej (nowe typy trafiają jako ukryte).</summary>
     [HttpPost("sync")]
+    [Authorize(Policy = AuthorizationPolicies.RequireAppAdmin)]
     [ProducesResponseType(typeof(WorkerProfileSyncResultDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status502BadGateway)]
     public async Task<IActionResult> Sync(CancellationToken cancellationToken)

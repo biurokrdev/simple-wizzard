@@ -3,6 +3,8 @@ using D2ApiCreator.Application.DTOs.Tenants;
 using D2ApiCreator.Application.Features.Tenants.Admin;
 using D2ApiCreator.Domain.Enums;
 using MediatR;
+using D2ApiCreator.Api.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace D2ApiCreator.Api.Controllers;
@@ -14,6 +16,7 @@ namespace D2ApiCreator.Api.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/v1/admin/tenants")]
+[Authorize(Policy = AuthorizationPolicies.RequireAppAdmin)]
 public class AdminTenantsController : ControllerBase
 {
     private readonly IMediator _mediator;

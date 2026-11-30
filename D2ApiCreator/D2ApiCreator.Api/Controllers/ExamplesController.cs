@@ -1,3 +1,5 @@
+using D2ApiCreator.Api.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using D2ApiCreator.Application.Features.Examples.Queries;
 
@@ -6,6 +8,7 @@ namespace D2ApiCreator.Api.Controllers;
 /// <summary>
 /// Example controller demonstrating CQRS pattern
 /// </summary>
+[Authorize(Policy = AuthorizationPolicies.RequireAppOperator)]
 public class ExamplesController : BaseApiController
 {
     /// <summary>

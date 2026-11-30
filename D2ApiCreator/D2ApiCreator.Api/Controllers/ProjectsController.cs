@@ -14,6 +14,8 @@ using D2ApiCreator.Application.DTOs.Packages;
 using D2ApiCreator.Application.Features.Projects.Queries.GetProject;
 using D2ApiCreator.Application.Features.Projects.Queries.GetProjectVersion;
 using D2ApiCreator.Application.Features.Projects.Queries.GetProjectVersions;
+using D2ApiCreator.Api.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Asp.Versioning;
 
@@ -22,6 +24,7 @@ namespace D2ApiCreator.Api.Controllers;
 /// <summary>
 /// Controller for project and project version management
 /// </summary>
+[Authorize(Policy = AuthorizationPolicies.RequireAppOperator)]
 public class ProjectsController : BaseApiController
 {
     private readonly ILogger<ProjectsController> _logger;

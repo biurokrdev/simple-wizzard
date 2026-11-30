@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { AdminShellComponent } from './layout/admin-shell/admin-shell.component';
 
-/** Część administracyjna (`/admin`, tylko rola `Admin` — `adminGuard` w `app.routes.ts`). */
+/** Część administracyjna (`/admin`, tylko zasób `admin` — `resourceGuard` w `app.routes.ts`). */
 export const ADMIN_ROUTES: Routes = [
   {
     path: '',

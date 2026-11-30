@@ -13,6 +13,10 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
 {
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
+        // Authentication: real policies, Test scheme driven by X-Test-Auth / X-Test-Roles headers
+        // (see AuthTestWebApplicationFactory / TestAuthHandler).
+        builder.UseTestAuthentication();
+
         builder.ConfigureServices(services =>
         {
             // Remove the existing DbContext registration

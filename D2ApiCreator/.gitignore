@@ -159,6 +159,7 @@ yarn-error.log*
 appsettings.Development.json
 appsettings.Local.json
 appsettings.*.local.json
+**/*.secrets.json
 
 # Keep template files
 !appsettings.json

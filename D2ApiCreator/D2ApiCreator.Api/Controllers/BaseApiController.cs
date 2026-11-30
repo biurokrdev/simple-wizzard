@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MediatR;
 
@@ -9,6 +10,7 @@ namespace D2ApiCreator.Api.Controllers;
 [ApiController]
 [Route("api/v{version:apiVersion}/[controller]")]
 [Asp.Versioning.ApiVersion(1.0)]
+[Authorize]
 public abstract class BaseApiController : ControllerBase
 {
     private ISender? _mediator;

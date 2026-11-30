@@ -1,3 +1,5 @@
+using D2ApiCreator.Api.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace D2ApiCreator.Api.Controllers.Dictionaries;
@@ -11,6 +13,7 @@ namespace D2ApiCreator.Api.Controllers.Dictionaries;
 [Route("api/v{version:apiVersion}/dictionaries/[controller]")]
 [Asp.Versioning.ApiVersion("1.0")]
 [Produces("application/json")]
+[Authorize(Policy = AuthorizationPolicies.RequireAppOperator)]
 public abstract class BaseDictionaryController : ControllerBase
 {
 }

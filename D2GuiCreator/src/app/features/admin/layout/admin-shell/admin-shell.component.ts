@@ -4,7 +4,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 /**
  * Szkielet części administracyjnej — jak w D2 ViewerEditor (`pages/admin/admin-shell`): treść po lewej,
  * menu w panelu po prawej na CAŁĄ wysokość strony (host znosi padding `<main>` shella ujemnym marginesem
- * i rozciąga się na jego pełną wysokość). Dostęp tylko bezpośrednim adresem `/admin` (adminGuard) —
+ * i rozciąga się na jego pełną wysokość). Dostęp tylko bezpośrednim adresem `/admin` (resourceGuard, zasób `admin`) —
  * aplikacja dla projektantów nie wystawia do niego linków.
  */
 @Component({

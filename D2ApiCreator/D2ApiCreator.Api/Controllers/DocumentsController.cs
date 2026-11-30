@@ -1,5 +1,7 @@
 ﻿﻿using D2ApiCreator.Application.Features.Documents.Queries.ExtractPlaceholders;
 using D2ApiCreator.Infrastructure.Services;
+using D2ApiCreator.Api.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Asp.Versioning;
 
@@ -8,6 +10,7 @@ namespace D2ApiCreator.Api.Controllers;
 /// <summary>
 /// Controller for document operations
 /// </summary>
+[Authorize(Policy = AuthorizationPolicies.RequireAppOperator)]
 public class DocumentsController : BaseApiController
 {
     private readonly IDocumentValidationService _validationService;

@@ -18,7 +18,8 @@ public class DocumentsControllerTests : IClassFixture<CustomWebApplicationFactor
 
     public DocumentsControllerTests(CustomWebApplicationFactory factory)
     {
-        _client = factory.CreateClient();
+        // Documents endpoints require RequireAppOperator — authenticate through the Test scheme.
+        _client = factory.CreateClientWithRoles("Operator");
         _jsonOptions = new JsonSerializerOptions
         {
             PropertyNameCaseInsensitive = true

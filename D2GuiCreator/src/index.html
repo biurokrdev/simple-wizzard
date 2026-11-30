@@ -9,5 +9,8 @@
 </head>
 <body>
   <app-root></app-root>
+  <!-- MSAL redirect handler (MsalRedirectComponent, bootstrapped in main.ts). Must stay
+       outside <app-root> so it processes the redirect hash independently of app routing. -->
+  <app-redirect></app-redirect>
 </body>
 </html>

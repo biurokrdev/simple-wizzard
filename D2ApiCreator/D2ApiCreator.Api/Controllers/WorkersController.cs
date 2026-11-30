@@ -4,6 +4,8 @@ using D2ApiCreator.Application.Features.Workers.Commands.CreateWorker;
 using D2ApiCreator.Application.Features.Workers.Commands.UpdateWorker;
 using D2ApiCreator.Application.Features.Workers.Commands.DeleteWorker;
 using D2ApiCreator.Application.Features.Workers.Queries.GetWorkersByProjectVersion;
+using D2ApiCreator.Api.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace D2ApiCreator.Api.Controllers;
@@ -11,6 +13,7 @@ namespace D2ApiCreator.Api.Controllers;
 /// <summary>
 /// Controller for worker management (field mapping configuration)
 /// </summary>
+[Authorize(Policy = AuthorizationPolicies.RequireAppOperator)]
 public class WorkersController : BaseApiController
 {
     private readonly ILogger<WorkersController> _logger;

@@ -5,12 +5,15 @@ using D2ApiCreator.Application.Features.Tenants.Commands.DeleteTenant;
 using D2ApiCreator.Application.Features.Tenants.Commands.RemoveTenantMember;
 using D2ApiCreator.Application.Features.Tenants.Queries.GetTenants;
 using MediatR;
+using D2ApiCreator.Api.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace D2ApiCreator.Api.Controllers.v1;
 
 [ApiController]
 [Route("api/v1/[controller]")]
+[Authorize(Policy = AuthorizationPolicies.RequireAppOperator)]
 public class TenantsController : ControllerBase
 {
     private readonly IMediator _mediator;

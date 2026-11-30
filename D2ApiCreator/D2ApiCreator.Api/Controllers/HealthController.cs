@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Reflection;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace D2ApiCreator.Api.Controllers;
@@ -8,6 +9,7 @@ namespace D2ApiCreator.Api.Controllers;
 /// Health check — dostępność API + informacje o buildzie (ten sam kształt co w D2 ViewerEditor:
 /// GUI czyta <c>environment</c>, <c>buildNumber</c>, <c>buildDate</c> do stopki i banera środowiska).
 /// </summary>
+[AllowAnonymous]
 public class HealthController : BaseApiController
 {
     private readonly IConfiguration _configuration;

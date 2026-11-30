@@ -1,13 +1,22 @@
 using D2ApiCreator.Api.Extensions;
+using D2ApiCreator.Api.Security;
 using D2ApiCreator.Application;
 using D2ApiCreator.Infrastructure;
 using D2ApiCreator.Infrastructure.Common;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Załaduj secrets specyficzne dla środowiska (nie commituj do repo!)
+var env = builder.Environment.EnvironmentName;
+builder.Configuration.AddJsonFile($"appsettings.{env}.secrets.json", optional: true, reloadOnChange: false);
+
 // Standard observability D2 (jak D2ViewerEditor.Api): MS Logging, strukturalne logi JSON z polem `severity`
 // → Cloud Logging / ELK pokazują ERROR/CRITICAL poprawnie. Lokalnie (Development) zostaje czytelny formatter.
 builder.AddGcpStructuredLogging();
+
+// GCP Secret Manager: inject AzureAd:ClientSecret from a managed secret when enabled.
+// No-op locally (disabled by default) — never fails startup.
+builder.AddEntraSecretFromGcp();
 
 // Add services to the container
 builder.Services.AddControllers();
@@ -30,6 +39,27 @@ builder.Services.AddApplication();
 
 // Add Infrastructure Layer
 builder.Services.AddInfrastructure(builder.Configuration);
+
+// ── Authentication & authorization ──────────────────────────────────────────
+// LOKALNY DEV: gdy `Auth:DevBypass=true` (i NIE Production) — pomijamy całkowicie Entra i używamy
+// sztucznego, uwierzytelnionego principala (DevAuthHandler), żeby API działało bez tenanta. Domyślnie
+// wyłączone; włączasz w LOKALNYM `appsettings.Development.json` (poza repo). Nigdy na serwerze.
+var devAuthBypass = builder.Configuration.GetValue<bool>("Auth:DevBypass")
+                    && !builder.Environment.IsProduction();
+
+if (devAuthBypass)
+{
+    builder.Services.AddDevBypassAuthentication();
+}
+else
+{
+    builder.Services.AddEntraIdAuthentication(builder.Configuration, builder.Environment);
+}
+
+// Role→resource authorization map. Reads role names from AzureAdOptions (defaults
+// Operator/Administrator in dev where the section isn't bound). Backend = source of truth
+// for the Angular resource guard (GET /api/v1/identity/resources).
+builder.Services.AddScoped<ResourcesProvider>();
 
 // Add API Documentation
 builder.Services.AddEndpointsApiExplorer();
@@ -75,6 +105,14 @@ var app = builder.Build();
 
 LogDatabaseConfiguration(app);
 
+// Behind a TLS-terminating proxy (the app sees http) force the request scheme to https, so generated
+// URLs and OIDC redirect URIs are https.
+app.Use((context, next) =>
+{
+    context.Request.Scheme = "https";
+    return next(context);
+});
+
 // Middleware pipeline — order matters. Observability is outermost so its correlation-id scope wraps
 // every log (including exceptions) and the access log captures the final status code.
 app.UseRequestObservability();
@@ -107,6 +145,8 @@ else
     app.UseCors("AllowFrontend"); // Specific origins in production
 }
 
+// AuthN/AuthZ — po CORS, przed MapControllers
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

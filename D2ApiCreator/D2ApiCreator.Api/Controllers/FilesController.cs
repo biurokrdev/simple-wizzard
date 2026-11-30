@@ -1,5 +1,7 @@
 using D2ApiCreator.Application.DTOs.Files;
 using D2ApiCreator.Application.Features.Files.Commands.UploadFile;
+using D2ApiCreator.Api.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace D2ApiCreator.Api.Controllers;
@@ -7,6 +9,7 @@ namespace D2ApiCreator.Api.Controllers;
 /// <summary>
 /// Controller for file management (templates, schemas, attachments)
 /// </summary>
+[Authorize(Policy = AuthorizationPolicies.RequireAppOperator)]
 public class FilesController : BaseApiController
 {
     private readonly ILogger<FilesController> _logger;
